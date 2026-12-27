@@ -52,7 +52,7 @@ body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #e5ddd5
   .dia { break-after: avoid; }
 }
 </style>
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div class="app-wrapper">
@@ -101,37 +101,38 @@ body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #e5ddd5
       <div class="chat-header">
         <h2 id="title"></h2>
         <div class="chat-header-actions">
-          <button id="print" class="btn-header">🖨️ Imprimir / PDF</button>
-          <button id="download" class="btn-header">⬇️ Descargar</button>
-          <button id="change-owner" class="btn-header">👤 Cambiar usuario</button>
-          <button id="save" class="btn-header">💾 Guardar en este navegador</button>
-          <button id="delete" class="btn-header btn-delete">🗑️ Borrar de este navegador</button>
-          <button id="back" class="btn-header">← Volver</button>
+          <button id="print" class="btn-header" title="Imprimir o guardar como PDF">🖨️ <span>Imprimir / PDF</span></button>
+          <button id="download" class="btn-header" title="Descargar como página web">⬇️ <span>Descargar</span></button>
+          <button id="change-owner" class="btn-header" title="Cambiar usuario">👤 <span>Cambiar usuario</span></button>
+          <button id="save" class="btn-header" title="Guardar en este navegador">💾 <span>Guardar en este navegador</span></button>
+          <button id="delete" class="btn-header btn-delete" title="Borrar de este navegador">🗑️ <span>Borrar de este navegador</span></button>
+          <button id="back" class="btn-header" title="Volver">← <span>Volver</span></button>
         </div>
       </div>
       <div id="controls" class="controls">
         <div id="chat-error" class="error-msg" role="alert" hidden></div>
-        <div class="row">
-          <input type="search" id="search" placeholder="Buscar en el chat" aria-label="Buscar en el chat">
-          <button id="prev" aria-label="Resultado anterior" disabled>↑</button>
-          <button id="next" aria-label="Resultado siguiente" disabled>↓</button>
-          <span id="hits" role="status"></span>
-        </div>
-        <details id="options">
-          <summary>Fechas y privacidad</summary>
-          <div class="row">
-            <label>Desde <input type="date" id="from"></label>
-            <label>Hasta <input type="date" id="to"></label>
-            <button id="all-dates">Todo</button>
+        <div class="bar">
+          <div class="group search">
+            <input type="search" id="search" placeholder="Buscar en el chat" aria-label="Buscar en el chat">
+            <button id="prev" aria-label="Resultado anterior" disabled>↑</button>
+            <button id="next" aria-label="Resultado siguiente" disabled>↓</button>
+            <span id="hits" role="status"></span>
+            <button id="toggle-filters" aria-expanded="false" aria-controls="filters">Filtros</button>
+          </div>
+          <div id="filters" class="filters" title="Lo que elijas aquí se aplica también al imprimir y al descargar">
+            <div class="group">
+              <label>Desde <input type="date" id="from"></label>
+              <label>Hasta <input type="date" id="to"></label>
+              <button id="all-dates" title="Volver a todas las fechas">Todo</button>
+            </div>
+            <div class="group">
+              <label><input type="checkbox" id="hide-names"> Ocultar nombres</label>
+              <label><input type="checkbox" id="hide-media"> Ocultar fotos y archivos</label>
+            </div>
             <span id="count"></span>
           </div>
-          <div class="row">
-            <label><input type="checkbox" id="hide-names"> Ocultar nombres</label>
-            <label><input type="checkbox" id="hide-media"> Ocultar fotos y archivos</label>
-          </div>
-          <p id="privacy-note" hidden>Se tapan los nombres de quienes escriben, los teléfonos y los correos. Revisa el resultado antes de compartirlo: los mensajes pueden mencionar otros datos.</p>
-          <p>Lo que elijas aquí se aplica también al imprimir y al descargar.</p>
-        </details>
+        </div>
+        <p id="privacy-note" hidden>Revisa el resultado antes de compartirlo: se tapan participantes, teléfonos y correos, pero los mensajes pueden mencionar otros datos.</p>
       </div>
       <div id="chat" class="chat-container"></div>
     </div>
@@ -139,10 +140,10 @@ body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #e5ddd5
 </div>
 <div id="drop-hint">Suelta aquí el archivo del chat</div>
 <div id="busy" role="status" hidden></div>
-<script src="js/zip.js?v=2"></script>
-<script src="js/parser.js?v=2"></script>
-<script src="js/privacy.js?v=2"></script>
-<script src="js/example.js?v=2"></script>
-<script src="js/app.js?v=2"></script>
+<script src="js/zip.js?v=3"></script>
+<script src="js/parser.js?v=3"></script>
+<script src="js/privacy.js?v=3"></script>
+<script src="js/example.js?v=3"></script>
+<script src="js/app.js?v=3"></script>
 </body>
 </html>

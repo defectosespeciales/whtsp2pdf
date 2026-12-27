@@ -267,6 +267,9 @@
       current.chat.messages.length.toLocaleString('es-ES') + ' mensajes';
     $('print').disabled = $('download').disabled = !messages.length;
     $('privacy-note').hidden = !hideNames();
+    // En el móvil los filtros pueden estar plegados: el botón avisa de que hay alguno puesto
+    $('toggle-filters').classList.toggle('active', hideNames() || hideMedia() ||
+      $('from').value !== $('from').min || $('to').value !== $('to').max);
     show('view-chat');
     $('chat').scrollTop = 0;
     observer = new IntersectionObserver(list => {
@@ -457,7 +460,10 @@
     }
   });
 
-  $('options').open = window.innerWidth > 700;
+  $('toggle-filters').onclick = () => {
+    const open = $('filters').classList.toggle('open');
+    $('toggle-filters').setAttribute('aria-expanded', open);
+  };
   show('view-home');
   listChats();
 })();
