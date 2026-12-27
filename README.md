@@ -21,3 +21,5 @@ No subas nunca chats exportados. `.gitignore` ya excluye los ZIP y TXT cuando se
 ## Pruebas
 
     node tests/test.js
+
+© DFX 2026. Todos los derechos reservados. Consulta [LICENSE](LICENSE).
