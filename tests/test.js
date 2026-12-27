@@ -25,4 +25,16 @@ assert.deepStrictEqual(brief(parseChat('[1/2/26, 1:05:00 PM] Ana: a\n[1/25/26, 1
 // Un aviso que cita dos puntos no crea un usuario falso; un texto cualquiera no es un chat
 assert.deepStrictEqual(parseChat('1/2/26, 10:00 - Ana cambió el asunto a "Viaje: Roma"\n1/2/26, 10:01 - Ana: ok').users, ['Ana']);
 assert.strictEqual(parseChat('lista: pan\notra: leche').messages.length, 0);
+// Búsqueda sin distinguir acentos ni mayúsculas
+const { findAll, anonymizer } = require('../js/privacy.js');
+assert.deepStrictEqual(findAll('Mañana iré. MANANA 👍 mañana', 'mañana'), [[0, 6], [12, 18], [22, 28]]);
+
+// Ocultar nombres: también dentro del texto, con teléfonos y correos
+const anon = anonymizer(['Ana García', 'ÓSCAR (Cole Norte)', '+34 600 11 22 33']);
+assert.strictEqual(anon.name('ÓSCAR (Cole Norte)'), 'Persona 2');
+assert.strictEqual(anon.text('Hola ana, ¿y Óscar? Soy Ana García. El cole abre a las 10:30'),
+  'Hola Persona 1, ¿y Persona 2? Soy Persona 1. El cole abre a las 10:30');
+assert.strictEqual(anon.text('Llama al +34 600 11 22 33 o a x.y@correo.es el 27/12/2026, son 1500 euros'),
+  'Llama al [teléfono] o a [correo] el 27/12/2026, son 1500 euros');
+assert.strictEqual(anon.text('Mañana banana Anabel'), 'Mañana banana Anabel');
 console.log('Todo correcto');

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- connect-src 'none': el navegador impide que la página envíe datos a ningún sitio -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
-<title>Gestor de Chats WhatsApp</title>
+<title>Whtsp2PDF</title>
 <meta name="description" content="Convierte un chat exportado de WhatsApp en una conversación que puedes ver, imprimir, guardar como PDF o descargar. Todo ocurre en tu navegador.">
 <meta name="author" content="DFX">
 <meta name="theme-color" content="#075E54">
@@ -15,8 +15,8 @@
 <link rel="canonical" href="https://defectosespeciales.github.io/whtsp2pdf/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:site_name" content="whtsp2pdf">
-<meta property="og:title" content="whtsp2pdf: tus chats de WhatsApp en PDF">
+<meta property="og:site_name" content="Whtsp2PDF">
+<meta property="og:title" content="Whtsp2PDF: tus chats de WhatsApp en PDF">
 <meta property="og:description" content="Abre un chat exportado de WhatsApp para verlo, imprimirlo, guardarlo como PDF o descargarlo. Sin servidor: el chat no sale de tu navegador.">
 <meta property="og:url" content="https://defectosespeciales.github.io/whtsp2pdf/">
 <meta property="og:image" content="https://defectosespeciales.github.io/whtsp2pdf/imagen-redes.png">
@@ -52,19 +52,21 @@ body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #e5ddd5
   .dia { break-after: avoid; }
 }
 </style>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <div class="app-wrapper">
   <div class="sidebar">
     <h3>Nueva conversación</h3>
     <div id="error" class="error-msg" role="alert" hidden></div>
-    <form id="upload">
-      <input type="file" id="file" accept=".zip,.txt" aria-label="Chat exportado de WhatsApp" required>
-      <button type="submit">Abrir chat</button>
-    </form>
-    <p class="privacy">🔒 El chat se abre en tu navegador. No se envía a ningún servidor.</p>
-    <h3>Historial</h3>
+    <label class="dropzone" for="file">
+      <strong>Elige el archivo del chat</strong>
+      <span>o arrástralo a esta página (ZIP o TXT)</span>
+      <input type="file" id="file" accept=".zip,.txt">
+    </label>
+    <button type="button" class="example link">Ver un chat de ejemplo</button>
+    <p class="privacy">🔒 El chat se abre en tu navegador. No se envía a ningún servidor ni se guarda, salvo que tú lo pidas.</p>
+    <h3>Guardados en este navegador</h3>
     <p id="empty" class="muted">No hay conversaciones guardadas.</p>
     <div id="history"></div>
     <div class="help">
@@ -81,8 +83,9 @@ body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #e5ddd5
 
   <div class="main-content">
     <div id="view-home" class="home">
-      <h2>Selecciona una conversación</h2>
-      <p>Elige un chat del historial o abre uno nuevo.</p>
+      <h2>Tus chats, listos para ver, imprimir o guardar</h2>
+      <p>Abre un chat exportado de WhatsApp o prueba primero con uno inventado.</p>
+      <button type="button" class="example primary">Ver un chat de ejemplo</button>
     </div>
 
     <div id="view-owner" class="owner-form-container" hidden>
@@ -101,17 +104,45 @@ body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #e5ddd5
           <button id="print" class="btn-header">🖨️ Imprimir / PDF</button>
           <button id="download" class="btn-header">⬇️ Descargar</button>
           <button id="change-owner" class="btn-header">👤 Cambiar usuario</button>
-          <button id="delete" class="btn-header btn-delete">🗑️ Borrar</button>
+          <button id="save" class="btn-header">💾 Guardar en este navegador</button>
+          <button id="delete" class="btn-header btn-delete">🗑️ Borrar de este navegador</button>
           <button id="back" class="btn-header">← Volver</button>
         </div>
+      </div>
+      <div id="controls" class="controls">
+        <div id="chat-error" class="error-msg" role="alert" hidden></div>
+        <div class="row">
+          <input type="search" id="search" placeholder="Buscar en el chat" aria-label="Buscar en el chat">
+          <button id="prev" aria-label="Resultado anterior" disabled>↑</button>
+          <button id="next" aria-label="Resultado siguiente" disabled>↓</button>
+          <span id="hits" role="status"></span>
+        </div>
+        <details id="options">
+          <summary>Fechas y privacidad</summary>
+          <div class="row">
+            <label>Desde <input type="date" id="from"></label>
+            <label>Hasta <input type="date" id="to"></label>
+            <button id="all-dates">Todo</button>
+            <span id="count"></span>
+          </div>
+          <div class="row">
+            <label><input type="checkbox" id="hide-names"> Ocultar nombres</label>
+            <label><input type="checkbox" id="hide-media"> Ocultar fotos y archivos</label>
+          </div>
+          <p id="privacy-note" hidden>Se tapan los nombres de quienes escriben, los teléfonos y los correos. Revisa el resultado antes de compartirlo: los mensajes pueden mencionar otros datos.</p>
+          <p>Lo que elijas aquí se aplica también al imprimir y al descargar.</p>
+        </details>
       </div>
       <div id="chat" class="chat-container"></div>
     </div>
   </div>
 </div>
+<div id="drop-hint">Suelta aquí el archivo del chat</div>
 <div id="busy" role="status" hidden></div>
-<script src="js/zip.js"></script>
-<script src="js/parser.js"></script>
-<script src="js/app.js"></script>
+<script src="js/zip.js?v=2"></script>
+<script src="js/parser.js?v=2"></script>
+<script src="js/privacy.js?v=2"></script>
+<script src="js/example.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>
