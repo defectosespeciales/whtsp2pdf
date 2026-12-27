@@ -1,0 +1,4 @@
+# Los chats exportados son privados: que no se suban nunca por error
+*.zip
+*.txt
+chats/

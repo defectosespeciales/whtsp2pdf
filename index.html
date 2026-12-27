@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- connect-src 'none': el navegador impide que la página envíe datos a ningún sitio -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src blob: data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Gestor de Chats WhatsApp</title>
+<link rel="icon" href="data:,">
+<!-- Estilos del chat: se copian también dentro del archivo descargado -->
+<style id="chat-css">
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #e5ddd5; }
+.chat-container { box-sizing: border-box; width: 100%; max-width: 600px; margin: 0 auto; padding: 18px; background: #f5f1eb; }
+.mensaje { box-sizing: border-box; width: fit-content; max-width: 75%; padding: 10px 14px; margin: 10px; border-radius: 12px; overflow-wrap: anywhere; box-shadow: 0 1px .5px #ccc; }
+.propio { background: #d4f8c4; margin-left: auto; }
+.ajeno { background: #fff; }
+.texto { white-space: pre-wrap; }
+.autor { color: #075E54; font-size: .8em; font-weight: bold; margin-bottom: 4px; }
+.fecha { color: #555; margin-top: 4px; font-size: .7em; text-align: right; }
+.dia, .aviso { width: fit-content; max-width: 85%; margin: 14px auto; padding: 5px 12px; border-radius: 8px; background: #e1f2fb; color: #444; font-size: .75em; text-align: center; overflow-wrap: anywhere; }
+.aviso { background: #fff3cd; }
+.mensaje img, .mensaje video { max-width: 100%; border-radius: 8px; display: block; margin-top: 6px; }
+.mensaje audio { max-width: 100%; margin-top: 6px; }
+.adjunto-txt { display: block; font-size: .9em; color: #222; margin-top: 6px; font-style: italic; }
+.solo-impresion { display: none; }
+.exportado h1 { margin: 0; padding: 15px 20px; background: #075E54; color: #fff; font-size: 1.1em; }
+@media print {
+  body { background: #fff; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .mensaje { box-shadow: none; border: 1px solid #ddd; max-width: 80%; break-inside: avoid; }
+  .mensaje img { max-width: min(300px, 100%); max-height: 22cm; }
+  .mensaje audio, .mensaje video { display: none; }
+  .solo-impresion { display: block; }
+  .dia { break-after: avoid; }
+}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-wrapper">
+  <div class="sidebar">
+    <h3>Nueva conversación</h3>
+    <div id="error" class="error-msg" role="alert" hidden></div>
+    <form id="upload">
+      <input type="file" id="file" accept=".zip,.txt" aria-label="Chat exportado de WhatsApp" required>
+      <button type="submit">Abrir chat</button>
+    </form>
+    <p class="privacy">🔒 El chat se abre en tu navegador. No se envía a ningún servidor.</p>
+    <h3>Historial</h3>
+    <p id="empty" class="muted">No hay conversaciones guardadas.</p>
+    <div id="history"></div>
+    <div class="help">
+      <strong>📋 Instrucciones:</strong>
+      <ol>
+        <li>Abre la conversación en WhatsApp.</li>
+        <li><b>Android:</b> Menú → Más → Exportar chat.<br><b>iPhone:</b> toca el nombre del contacto → Exportar chat.</li>
+        <li>Elige incluir los archivos multimedia.</li>
+        <li>Guarda el archivo y ábrelo aquí.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div id="view-home" class="home">
+      <h2>Selecciona una conversación</h2>
+      <p>Elige un chat del historial o abre uno nuevo.</p>
+    </div>
+
+    <div id="view-owner" class="owner-form-container" hidden>
+      <form id="owner-form" class="owner-form-box">
+        <h2>¿Quién eres en esta conversación?</h2>
+        <p>Chat: <strong id="owner-chat"></strong></p>
+        <select id="owner" aria-label="Tu usuario" required></select>
+        <button type="submit">Entrar al chat</button>
+      </form>
+    </div>
+
+    <div id="view-chat" class="chat-view" hidden>
+      <div class="chat-header">
+        <h2 id="title"></h2>
+        <div class="chat-header-actions">
+          <button id="print" class="btn-header">🖨️ Imprimir / PDF</button>
+          <button id="download" class="btn-header">⬇️ Descargar</button>
+          <button id="change-owner" class="btn-header">👤 Cambiar usuario</button>
+          <button id="delete" class="btn-header btn-delete">🗑️ Borrar</button>
+          <button id="back" class="btn-header">← Volver</button>
+        </div>
+      </div>
+      <div id="chat" class="chat-container"></div>
+    </div>
+  </div>
+</div>
+<div id="busy" role="status" hidden></div>
+<script src="js/zip.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
